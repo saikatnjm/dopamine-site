@@ -41,13 +41,13 @@ Live: **https://hottogol.vercel.app**
 | Containers | Docker multi-stage image, Docker Compose |
 | CI/CD | GitHub Actions, GitHub Container Registry (GHCR) |
 | Hosting | Vercel (builds natively from GitHub) |
-| Analytics | Google Analytics 4 (optional) |
+| Analytics | Google Analytics 4 (optional), Cloudflare Web Analytics (production) |
 
 ## Architecture
 
 ```
 Browser ──► Vercel (Next.js)
-              ├─ pages rendered on the server (language from a cookie)
+              ├─ pages pre-built per language, served from the CDN
               ├─ experience data: TypeScript files in data/
               ├─ game logic: runs in the browser (seeded RNG)
               └─ /result/<token>: shareable results, no database
@@ -57,8 +57,8 @@ Browser ──► Vercel (Next.js)
   The outcome id is stored in the link, so changing probabilities never changes an old shared result.
 - **Deterministic randomness.** Same experience + choices + seed → same result on every device
   (`lib/random.ts`, `lib/experience/engine.ts`).
-- **Two languages, same URLs.** The `lang` cookie picks English (default) or Bangla.
-  SEO metadata and link-preview images are English.
+- **Two languages, two URLs.** English at `/…`, Bangla at `/bn/…`; the `lang` cookie remembers the choice.
+  Link-preview images are English.
 - **Link previews / photo cards** are generated per result with `next/og` (`opengraph-image.tsx`).
 - The **Docker image** is for local runs, CI and portability. Vercel does not use it.
 
@@ -280,8 +280,8 @@ banner for EEA/UK/CH visitors and update the Privacy page.
 
 Limits and prices change — check the providers' current pricing pages.
 
-- Pages are server-rendered per request (for the language toggle), which counts toward Vercel
-  function usage. Normal traffic stays well within Hobby limits; if you hit a limit, check
-  Vercel's usage page for the exact metric before paying for anything.
+- Pages are pre-built; only shared links (`/c/…`, `/result/…`, their images) and `/viral` run a function.
+  Hobby limits are shared by every project on the account and count a rolling 30 days; if you hit one, check
+  Vercel's usage page for the exact metric and project before paying for anything.
 - **Before running ads or sponsorships**, move off Hobby: Vercel Pro (paid, per member) or a host
   whose free tier allows commercial use (e.g. Cloudflare), or self-host the Docker image.

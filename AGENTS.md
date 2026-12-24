@@ -49,7 +49,7 @@ on the host.
 ## Layout
 
 ```
-proxy.ts                 language routing: /x → app/[lang=en]/x (rewrite), /bn/x as is, /en/x → 308 /x, lang=bn cookie → /bn
+next.config.ts           language routing as static CDN rules: /x → app/[lang=en]/x (rewrite), /bn/x as is, /en/x → 308 /x, lang=bn cookie → /bn
 app/                     globals.css (design tokens), sitemap.ts, robots.ts, icons
   [lang]/                EVERY route + the root layout (lang = "en" | "bn", read anywhere via getLang())
 components/
@@ -461,7 +461,7 @@ The regional-language content is the main attraction; the personality test is se
 - **Editorial rule:** a research chat drafts from sources it actually opened, `status: "needs_review"`, `published: ""`. **Only the owner sets `status: "published"` + the date.** Never invent facts. Quality over volume (1–2 a week at most).
 - **Drafts** show only in the dev server (or `BLOG_PREVIEW=1`) with a DRAFT banner and noindex; never in the sitemap, feed, menu or search. With nothing published, `/blog` is an empty, noindex page and the menu link is hidden.
 - **Pages:** `app/[lang]/blog` (cards + topic chips, a tiny client filter) and `app/[lang]/blog/[slug]` (breadcrumbs, body blocks via `components/blog/post-body.tsx`, ▶ Play it now, FAQ, 📚 Sources, More from the blog, RelatedLinks). Tables scroll inside their box. The `map` block reuses `DistrictMap` (division colours, CC BY credit). No byline; JSON-LD `BlogPosting` publisher/author = `#organization`, never a person (standing instruction 9).
-- **SEO/discovery:** `blogIndexMetadata`/`blogPostMetadata`, `blogOgImage`, sitemap (published, real `lastModified`), RSS `app/blog/feed.xml/route.ts` (English, published only; outside `[lang]`, the proxy skips `.xml`). Header 📝 link after 🎮 Games (icon below 1024 px), footer Explore + "Read" group (3 newest). Game pages show "📖 Read: …" (in `HowToPlay`) when a published article plays that game. Clicks: `recommendation_click` {source: "blog" | "game_article"}.
+- **SEO/discovery:** `blogIndexMetadata`/`blogPostMetadata`, `blogOgImage`, sitemap (published, real `lastModified`), RSS `app/blog/feed.xml/route.ts` (English, published only; outside `[lang]`, the rewrites skip `.xml`). Header 📝 link after 🎮 Games (icon below 1024 px), footer Explore + "Read" group (3 newest). Game pages show "📖 Read: …" (in `HowToPlay`) when a published article plays that game. Clicks: `recommendation_click` {source: "blog" | "game_article"}.
 - **Header width:** icons only below 1024 px for Blog and the small Surprise button; logo text from 460 px. Re-run a header width sweep (360–1100 px, both languages) when adding header items.
 
 ## Internal links (`<RelatedLinks>`, every activity + content page)
@@ -541,8 +541,8 @@ The regional-language content is the main attraction; the personality test is se
 
 ## Languages (English + Bangla)
 
-- **Each language has its own URL** (Phase 49 step B): English at clean URLs (`/games/x`), Bangla under `/bn` (`/bn/games/x`). All routes live in `app/[lang]/` (root layout included, `generateStaticParams` = en + bn, `dynamicParams = false`); `proxy.ts` rewrites unprefixed URLs to `/en/…`, passes `/bn/…`, 308s `/en/…` page URLs to the clean URL (metadata images keep `/en/…`, Next builds their URLs from the route), and sends a full page load with the `lang=bn` cookie to `/bn/…` (crawlers send no cookie). Root-level `sitemap.ts`, `robots.ts` and icons are outside `[lang]` and skipped by the proxy matcher.
-- `getI18n()` / `getLang()` (server, `lib/i18n/server.ts`) read the route via `next/root-params` — no cookies, so pages without searchParams are **static** per language. `useI18n()` (client, `LangProvider`) gives `{ lang, d }`.
+- **Each language has its own URL** (Phase 49 step B): English at clean URLs (`/games/x`), Bangla under `/bn` (`/bn/games/x`). All routes live in `app/[lang]/` (root layout included, `generateStaticParams` = en + bn, `dynamicParams = false`); `next.config.ts` (`redirects` + `rewrites`, no per-request code) rewrites unprefixed URLs to `/en/…`, passes `/bn/…`, 308s `/en/…` page URLs to the clean URL (metadata images keep `/en/…`, Next builds their URLs from the route), and sends a full page load with the `lang=bn` cookie to `/bn/…` (crawlers send no cookie). Root-level `sitemap.ts`, `robots.ts` and icons are outside `[lang]` and skipped by the `NOT_A_PAGE` pattern.
+- `getI18n()` / `getLang()` (server, `lib/i18n/server.ts`) read the route via `next/root-params` — no cookies, so pages are **static** per language. Shared-link queries (`?seed=`, `?r=`, `?v=`…) are read in the browser: `useLandingQuery()` + a `…FromUrl` wrapper (`components/games/game-from-url.tsx` for the plain games). Only `/c/[token]`, `/result/[token]` (+ their images) and `/viral` run per request. `useI18n()` (client, `LangProvider`) gives `{ lang, d }`.
 - **Links:** always `import Link from "@/components/i18n/link"` (localizes hrefs); programmatic navigation uses `localePath(path, lang)`; code comparing `usePathname()` with activity hrefs uses `stripLang()`. The language toggle sets the cookie and does a full page load to the other language's URL (each language has its own root layout).
 - Share/challenge/result links stay unprefixed (the recipient's cookie or toggle decides). Analytics page paths include `/bn`.
 - UI strings: `lib/i18n/dictionary.ts` (`bn` must match every `en` key).
@@ -601,7 +601,8 @@ The regional-language content is the main attraction; the personality test is se
 5. At the end of a task, list all files created or modified.
 6. Everything runs through Docker Compose; install nothing on the host.
 7. Keep this AGENTS.md current; record every new standing instruction here.
-8. Analytics = GA4 only. Do NOT add Vercel Analytics (owner decision). Site will be monetized later (Vercel Hobby is
+8. Analytics = GA4, plus Cloudflare Web Analytics for page views and speed (owner, 2026-12-25;
+   `components/analytics/cloudflare-analytics.tsx`, production only). Do NOT add Vercel Analytics (owner decision). Site will be monetized later (Vercel Hobby is
    non-commercial → move to Vercel Pro or Cloudflare before ads).
 9. No creator credit or GitHub/ownership link anywhere on the site: no badge,
    no "Made by" footer line, no author/founder links in structured data
@@ -615,7 +616,12 @@ The regional-language content is the main attraction; the personality test is se
     model for design, architecture and debugging.
 12. The owner always tests locally first. Deliver changes to the local project
     folder and a PR for CI; never merge/push to `main` until the owner confirms.
-13. Ideas and builds happen in separate chats. Idea chats write a detailed,
+13. Keep server work near zero (owner, 2026-12-25): every project shares one Vercel Hobby account, so run
+    everything possible in the visitor's browser. No `searchParams` in pages (read the query in the browser with
+    `useLandingQuery()`), no per-request code, no ISR, no eager link prefetch.
+14. Builds and heavy checks use at most 2 CPU cores (owner, 2026-12-25; other apps share the PC), e.g.
+    `docker run --cpuset-cpus 0,1 …`.
+15. Ideas and builds happen in separate chats. Idea chats write a detailed,
     self-contained plan per feature to `docs/plans/YYYY-MM-DD-phase-NN-<name>.md`
     and list it in `docs/plans/2026-10-25-ideas-backlog.md` (index + idea pool).
     Build chats implement from that plan, ask its open questions first, and
@@ -673,7 +679,7 @@ The regional-language content is the main attraction; the personality test is se
 - [x] Phase 46 — Guess the District (`/games/guess-district`): daily + practice district quiz (map, shape, clue), spoiler-free grid, `gd` challenges, homepage card (`docs/plans/2026-10-25-phase-46-guess-the-district.md`)
 - [x] Phase 47 — Kacher Guti (`/games/kacher-guti`): marble game vs the computer, shared `lib/flick` physics engine, opt-in sounds, `kg` challenges (`docs/plans/2026-10-26-phase-47-kacher-guti.md`)
 - [x] Phase 48 — Latim Fight (`/games/latim-fight`): spinning-top battle vs the computer on the `lib/flick` spin model, ঘর কোপ finisher, `lt` challenges (`docs/plans/2026-10-26-phase-48-latim-fight.md`)
-- [x] Phase 49 — Pro-level SEO: [x] A technical (shared metadata, share images for every page, breadcrumbs, structured data, verification, SEO tests) · [x] B `/bn` URLs (`app/[lang]`, `proxy.ts`, hreflang, Bangla SEO text, static pages) · [x] C how-to + FAQ for all 30 activities — `docs/plans/2026-10-26-phase-49-seo.md`
+- [x] Phase 49 — Pro-level SEO: [x] A technical (shared metadata, share images for every page, breadcrumbs, structured data, verification, SEO tests) · [x] B `/bn` URLs (`app/[lang]`, `next.config.ts` routing (was `proxy.ts`), hreflang, Bangla SEO text, static pages) · [x] C how-to + FAQ for all 30 activities — `docs/plans/2026-10-26-phase-49-seo.md`
 - [x] Phase 50 — Blog (`/blog`, header + footer menu, RSS, 3 researched launch drafts awaiting the owner's review/publish) — `docs/plans/2026-10-26-phase-50-blog.md`
 - [ ] Owner: review + publish the blog drafts (`data/blog/*.ts`: fix BN, set `status: "published"` + `published` date); decide whether Kacher Guti should follow the traditional বাদ rule
 - [ ] Owner: review district clues (`npm run content:checklist` → `data/district-clues-review/`) → verify/reject → verified clues join rounds

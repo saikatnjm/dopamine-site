@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "@/components/i18n/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
 import { DialectMap, type MapLabel } from "@/components/dialects/dialect-map";
 import { Progress } from "@/components/games/personality-game";
+import { useLandingQuery } from "@/lib/use-landing-query";
 import { useI18n } from "@/components/providers/lang-provider";
 import { ResultShareKit, useOrigin } from "@/components/share/result-share-kit";
 import { accentBg, btnGhost, btnPrimary, card } from "@/components/ui/styles";
@@ -15,6 +16,7 @@ import {
   buildRound,
   GAME_SLUG,
   OTHER,
+  parseSharedRegion,
   scoreAnswers,
   type DetectiveForm,
   type DetectiveQuestion,
@@ -26,6 +28,13 @@ import { copyText, shareTargets, type ShareMethod } from "@/lib/sharing";
 import type { ResultCardData } from "@/lib/result-card";
 
 type Phase = "intro" | "quiz" | "result";
+
+/** The game on its own page: reads a friend's ?r=<region|mystery> in the browser (page stays static). */
+export function WhichRegionFromUrl(props: Omit<ComponentProps<typeof WhichRegionGame>, "friend">) {
+  const raw = new URLSearchParams(useLandingQuery()).get("r");
+  const friend = raw === "mystery" ? raw : parseSharedRegion(raw, props.regions.map((r) => r.id));
+  return <WhichRegionGame {...props} friend={friend} />;
+}
 
 export function WhichRegionGame({
   eligible,

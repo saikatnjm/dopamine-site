@@ -18,6 +18,13 @@ import { localePath } from "@/lib/i18n/paths";
 
 type Props = { params: Promise<{ region: string }> };
 
+// Built once per region and language, never per visit (unknown regions are 404).
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return listRegions().map((r) => ({ region: r.id }));
+}
+
 export async function generateMetadata({ params }: Props) {
   return regionMetadata((await params).region);
 }

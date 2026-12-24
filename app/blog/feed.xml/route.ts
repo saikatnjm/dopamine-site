@@ -2,7 +2,7 @@ import { publishedPosts } from "@/lib/blog-content";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 // RSS 2.0 of published articles (English titles + leads; owner decision v1).
-// Lives outside app/[lang] so /blog/feed.xml is served as-is (proxy skips .xml).
+// Lives outside app/[lang] so /blog/feed.xml is served as-is (the rewrites in next.config.ts skip .xml).
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 const rfc822 = (date: string) => new Date(`${date}T00:00:00+06:00`).toUTCString();

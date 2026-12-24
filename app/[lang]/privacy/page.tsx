@@ -38,6 +38,9 @@ export default async function PrivacyPage() {
               Google এই ডেটা তাদের নিজস্ব নীতিমালা অনুযায়ী প্রসেস করে। ব্রাউজার এক্সটেনশন বা Google-এর অপ্ট-আউট অ্যাড-অন দিয়ে
               এটি ব্লক করতে পারেন; তাতেও সাইট ঠিক একইভাবে চলবে।
             </p>
+            <p>
+              পেজ ভিউ আর সাইটের গতি মাপতে আমরা Cloudflare Web Analytics-ও ব্যবহার করি। এটি কুকি ব্যবহার করে না।
+            </p>
           </>
         ) : (
           <p>অ্যানালিটিক্স এখন বন্ধ আছে। চালু হলে আগে এই পেজ আপডেট করা হবে।</p>
@@ -82,6 +85,10 @@ export default async function PrivacyPage() {
           <p>
             Google processes this data under its own policies. You can block it with a browser extension or Google&apos;s
             opt-out add-on; the site works exactly the same without it.
+          </p>
+          <p>
+            We also use Cloudflare Web Analytics to count page views and measure how fast pages load. It doesn&apos;t use
+            cookies.
           </p>
         </>
       ) : (

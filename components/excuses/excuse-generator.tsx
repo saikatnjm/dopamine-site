@@ -2,15 +2,17 @@
 
 import Link from "@/components/i18n/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useLandingQuery } from "@/lib/use-landing-query";
 import { useI18n } from "@/components/providers/lang-provider";
 import { ResultCard } from "@/components/share/result-card";
 import { ResultShareKit, useHost } from "@/components/share/result-share-kit";
 import { accentBg, btnGhost, btnPrimary, card } from "@/components/ui/styles";
 import { CATEGORIES, categoryInfo, excuseCopy as copy, type CategoryId } from "@/data/excuses";
 import { track } from "@/lib/analytics";
-import { excuseText, freshSeed, generateExcuse, shareMessage, usedIds } from "@/lib/excuses";
-import { encodeSeed } from "@/lib/games/shared";
+import { excuseText, freshSeed, generateExcuse, isCategory, shareMessage, usedIds } from "@/lib/excuses";
+import { decodeSeed, encodeSeed } from "@/lib/games/shared";
 import { num, t } from "@/lib/i18n/core";
+import { newSeed } from "@/lib/random";
 import type { ResultCardData } from "@/lib/result-card";
 import { copyText, shareTargets, type ShareMethod } from "@/lib/sharing";
 
@@ -24,6 +26,25 @@ function useOrigin(): string {
 
 const tile =
   "grid size-12 place-items-center rounded-full border-2 border-ink text-xl font-black shadow-pop transition-all duration-150 group-hover:-translate-y-1 group-hover:shadow-pop-lg group-active:translate-y-0.5 group-active:shadow-none";
+
+/**
+ * On its own page, reading the query in the browser (page stays static).
+ * ?c=<category>&s=<seed36> reproduces a shared excuse; ?go=1 (homepage button)
+ * starts with a fresh one. Anything invalid is ignored.
+ */
+export function ExcusesFromUrl() {
+  const query = useLandingQuery();
+  const { initial, shared } = useMemo(() => {
+    const params = new URLSearchParams(query);
+    const seed = decodeSeed(params.get("s"));
+    const c = params.get("c");
+    const category = isCategory(c) ? c : null;
+    if (seed !== null && category !== null) return { initial: { requested: category, seed }, shared: true };
+    if (params.get("go") === "1") return { initial: { requested: category ?? "random", seed: newSeed() } as Current, shared: false };
+    return { initial: null, shared: false };
+  }, [query]);
+  return <ExcuseGenerator key={query} initial={initial} shared={shared} />;
+}
 
 export function ExcuseGenerator({ initial, shared }: { initial: Current | null; shared: boolean }) {
   const { lang } = useI18n();

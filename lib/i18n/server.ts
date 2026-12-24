@@ -3,8 +3,8 @@ import { DEFAULT_LANG, isLang, type Lang } from "./core";
 import { getDictionary } from "./dictionary";
 
 /**
- * Current language from the URL: every route lives under app/[lang]/ (proxy.ts
- * serves unprefixed English URLs from /en/…). Server components only.
+ * Current language from the URL: every route lives under app/[lang]/ (the rewrites
+ * in next.config.ts serve unprefixed English URLs from /en/…). Server components only.
  */
 export async function getLang(): Promise<Lang> {
   const value = await langParam();

@@ -3,6 +3,7 @@
 import Link from "@/components/i18n/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { DistrictMap } from "@/components/games/district-map";
+import { useLandingQuery } from "@/lib/use-landing-query";
 import { useI18n } from "@/components/providers/lang-provider";
 import { ResultCard } from "@/components/share/result-card";
 import { ResultShareKit, useHost, useOrigin } from "@/components/share/result-share-kit";
@@ -11,7 +12,7 @@ import { DISTRICTS } from "@/data/dialects/districts";
 import { DIVISIONS } from "@/data/divisions";
 import { badgeCopy, myBdCopy as copy, titleInfo } from "@/data/games/my-bangladesh";
 import { track } from "@/lib/analytics";
-import { badgesFor, cleanVisited, encodeVisited, GAME_SLUG, mapStats, titleFor, type BadgeId } from "@/lib/games/my-bangladesh";
+import { badgesFor, cleanVisited, decodeVisited, encodeVisited, GAME_SLUG, mapStats, titleFor, type BadgeId } from "@/lib/games/my-bangladesh";
 import { prefersReducedMotion } from "@/lib/games/shared";
 import { fmt, num, t, type Lang } from "@/lib/i18n/core";
 import type { ResultCardData } from "@/lib/result-card";
@@ -73,6 +74,13 @@ function badgeLabel(id: BadgeId, lang: Lang): string {
 }
 
 type View = "friend" | "edit" | "result";
+
+/** On its own page: reads a friend's ?v=<mask> in the browser (page stays static). Never saved to the visitor's map. */
+export function MyBangladeshFromUrl() {
+  const decoded = decodeVisited(new URLSearchParams(useLandingQuery()).get("v"));
+  const friend = decoded && decoded.length > 0 ? decoded : null;
+  return <MyBangladeshGame key={friend ? "friend" : "own"} friend={friend} />;
+}
 
 export function MyBangladeshGame({ friend }: { friend: string[] | null }) {
   const { lang } = useI18n();

@@ -1,12 +1,12 @@
 import Link from "@/components/i18n/link";
 import { notFound } from "next/navigation";
-import { AncholikQuizGame } from "@/components/games/ancholik-quiz-game";
+import { AncholikQuizFromUrl } from "@/components/games/ancholik-quiz-game";
 import { RelatedLinks } from "@/components/related/related-links";
 import { accentText, chip } from "@/components/ui/styles";
 import { quizCopy } from "@/data/games/ancholik-quiz";
 import { getGame } from "@/data/games";
 import { listRegions, quizPool } from "@/lib/dialects/content";
-import { GAME_SLUG, parseQuizParams } from "@/lib/games/ancholik-quiz";
+import { GAME_SLUG } from "@/lib/games/ancholik-quiz";
 import { fmt, num, t } from "@/lib/i18n/core";
 import { getI18n } from "@/lib/i18n/server";
 import { absoluteUrl } from "@/lib/site";
@@ -16,18 +16,14 @@ import { activityLd } from "@/lib/seo";
 import { gameMetadata } from "@/lib/seo-pages";
 import { HowToPlay } from "@/components/seo/how-to";
 
-type Props = { searchParams: Promise<{ district?: string | string[]; level?: string | string[]; seed?: string | string[] }> };
-
 const game = getGame(GAME_SLUG);
 
 export const generateMetadata = () => gameMetadata(GAME_SLUG);
 
-export default async function AncholikQuizPage({ searchParams }: Props) {
+export default async function AncholikQuizPage() {
   if (!game) notFound();
-  const [params, { lang, d }] = await Promise.all([searchParams, getI18n()]);
+  const { lang, d } = await getI18n();
 
-  // ?district=jashore&level=easy&seed=<base36> — validated, never trusted.
-  const initial = parseQuizParams(params);
   const districts = listRegions().map(({ id, name, emoji }) => ({ id, name, emoji }));
 
   const jsonLd = {
@@ -55,7 +51,7 @@ export default async function AncholikQuizPage({ searchParams }: Props) {
         </h1>
         <p className="mt-2 text-lg text-ink-muted">{t(quizCopy.subtitle, lang)}</p>
       </header>
-      <AncholikQuizGame pool={quizPool()} districts={districts} initial={initial} challenge={null} />
+      <AncholikQuizFromUrl pool={quizPool()} districts={districts} />
       <nav className="mt-8 flex flex-wrap gap-3">
         <Link href="/games/word-map" className={chip}>
           {d.wordsChip}

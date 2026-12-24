@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useLandingQuery } from "@/lib/use-landing-query";
 import { useI18n } from "@/components/providers/lang-provider";
 import { ResultCard as SharedResultCard } from "@/components/share/result-card";
 import { ResultShareKit, useHost, useOrigin } from "@/components/share/result-share-kit";
@@ -8,6 +9,7 @@ import { accentBg, btnGhost, btnPrimary, card } from "@/components/ui/styles";
 import { personalityCopy as copy, questions, results, traitInfo } from "@/data/games/personality";
 import { track } from "@/lib/analytics";
 import {
+  decodeAnswers,
   encodeAnswers,
   GAME_SLUG,
   isResultId,
@@ -77,6 +79,16 @@ const tile =
 const sharePath = (answers: readonly OptionKey[], result: ResultId) => `/games/${GAME_SLUG}?a=${encodeAnswers(answers)}&r=${result}`;
 
 type Phase = "intro" | "quiz" | "result";
+
+/** On its own page: reads a friend's ?a=<answers>&r=<result> in the browser (page stays static). */
+export function PersonalityFromUrl() {
+  const params = new URLSearchParams(useLandingQuery());
+  const answers = decodeAnswers(params.get("a"));
+  const r = params.get("r");
+  // The stored result id wins, so later tuning never changes a shared result.
+  const friend: SharedPersonality | null = answers ? { answers, result: isResultId(r) ? r : resultFor(answers) } : null;
+  return <PersonalityGame friend={friend} />;
+}
 
 export function PersonalityGame({ friend }: { friend: SharedPersonality | null }) {
   const { lang } = useI18n();

@@ -2,6 +2,7 @@
 
 import Link from "@/components/i18n/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useLandingQuery } from "@/lib/use-landing-query";
 import { useI18n } from "@/components/providers/lang-provider";
 import { ResultCard as SharedResultCard } from "@/components/share/result-card";
 import { ResultShareKit, useHost } from "@/components/share/result-share-kit";
@@ -9,6 +10,7 @@ import { accentBg, btnGhost, btnPrimary, card } from "@/components/ui/styles";
 import { questions, quizCopy as copy, results, traitInfo } from "@/data/dhaka-person";
 import { track } from "@/lib/analytics";
 import {
+  decodeAnswers,
   encodeAnswers,
   OPTION_KEYS,
   QUESTION_COUNT,
@@ -83,6 +85,16 @@ const tile =
 const sharePath = (answers: readonly OptionKey[], result: ResultId) => `/dhaka-person?a=${encodeAnswers(answers)}&r=${result}`;
 
 type Phase = "intro" | "quiz" | "result";
+
+/** On its own page: reads a friend's ?a=<answers>&r=<result> in the browser (page stays static). */
+export function DhakaPersonFromUrl() {
+  const params = new URLSearchParams(useLandingQuery());
+  const answers = decodeAnswers(params.get("a"));
+  const r = params.get("r");
+  // The stored result id wins, so later tuning never changes a shared result.
+  const friend: Shared | null = answers ? { answers, result: isResultId(r) ? r : resultFor(answers) } : null;
+  return <DhakaPersonQuiz friend={friend} />;
+}
 
 export function DhakaPersonQuiz({ friend }: { friend: Shared | null }) {
   const { lang } = useI18n();
