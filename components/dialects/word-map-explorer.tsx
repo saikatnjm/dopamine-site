@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "@/components/i18n/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ComponentProps } from "react";
 import { DialectMap, type MapLabel } from "@/components/dialects/dialect-map";
+import { useLandingQuery } from "@/lib/use-landing-query";
 import { useI18n } from "@/components/providers/lang-provider";
 import { ResultShareKit, useOrigin } from "@/components/share/result-share-kit";
 import { accentBg, btnPrimary, card } from "@/components/ui/styles";
@@ -17,6 +18,13 @@ import type { ResultCardData } from "@/lib/result-card";
 // lives in ?c= so a shared link opens the same word.
 
 export const MAP_SLUG = "word-map";
+
+/** On its own page: ?c=<concept> opens that word, read in the browser (page stays static). */
+export function WordMapFromUrl(props: ComponentProps<typeof WordMapExplorer>) {
+  const raw = new URLSearchParams(useLandingQuery()).get("c");
+  const initial = props.concepts.find((c) => c.id === raw)?.id ?? props.initialConcept;
+  return <WordMapExplorer key={initial} {...props} initialConcept={initial} />;
+}
 
 export function WordMapExplorer({
   concepts,

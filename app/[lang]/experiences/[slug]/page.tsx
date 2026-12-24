@@ -1,3 +1,4 @@
+import { DriveItCard } from "@/components/experience/drive-it-card";
 import { notFound } from "next/navigation";
 import { ExperiencePlayerBySlug } from "@/components/experience/experience-players";
 import { accentText } from "@/components/ui/styles";
@@ -11,6 +12,9 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { activityLd } from "@/lib/seo";
 import { experienceMetadata } from "@/lib/seo-pages";
 import { HowToPlay } from "@/components/seo/how-to";
+
+/** Stories people find while searching for a driving game. */
+const DRIVING_SEARCHES = new Set(["dhaka-cng-simulator", "dhaka-bus-simulator"]);
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -56,6 +60,7 @@ export default async function ExperiencePage({ params }: Props) {
         <p className="mt-2 text-lg text-ink-muted">{t(experience.description, lang)}</p>
       </header>
       <ExperiencePlayerBySlug slug={experience.slug} />
+      {DRIVING_SEARCHES.has(experience.slug) && <DriveItCard />}
       <HowToPlay activity={`x:${experience.slug}`} name={t(experience.title, lang)} />
       <RelatedLinks current={`x:${experience.slug}`} />
     </main>

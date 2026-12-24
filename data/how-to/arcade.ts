@@ -64,6 +64,44 @@ export const HOW_TO_ARCADE: Record<string, HowTo> = {
     ],
   },
 
+  "g:cng-driver": {
+    steps: [
+      { en: "Tap “Start the CNG”. It speeds up by itself; you only steer and brake.", bn: "“সিএনজি স্টার্ট দিন” চাপুন। গতি নিজে থেকেই বাড়ে; আপনার কাজ শুধু ঘোরানো আর ব্রেক।" },
+      { en: "Hold the left or right half of the road (or the ◀ ▶ buttons, or ← → / A D) to steer.", bn: "ঘোরাতে রাস্তার বাঁ বা ডান অর্ধেক চেপে ধরুন (অথবা ◀ ▶ বোতাম, বা ← → / A D)।" },
+      { en: "The bar above the road shows how far the next bay is. Move to the left kerb and hold BRAKE (↓ or Space) inside the blue bay to pick up.", bn: "রাস্তার ওপরের বারে লেখা থাকে পরের থামার জায়গা কত দূরে। বাঁ কিনারায় এসে নীল জায়গার ভেতরে ব্রেক (↓ বা Space) চেপে যাত্রী তুলুন।" },
+      { en: "Drop the passenger at the green bay the same way, before the patience bar empties, to earn the fare and a tip.", bn: "ধৈর্যের বার শেষ হওয়ার আগে একইভাবে সবুজ জায়গায় নামিয়ে দিন; ভাড়ার সাথে বকশিশও পাবেন।" },
+      { en: "The shift lasts 90 seconds, or until the third hard crash sends you to the garage.", bn: "শিফট ৯০ সেকেন্ডের, অথবা তৃতীয়বার জোরে ধাক্কা খেয়ে গ্যারেজে যাওয়া পর্যন্ত।" },
+    ],
+    tips: [
+      { en: "Drift towards the left lane about 60 metres before a bay. Cutting across at the last second is how most bays are missed.", bn: "থামার জায়গার ৬০ মিটার আগে থেকেই বাঁ লেনের দিকে আসুন। শেষ মুহূর্তে কেটে ঢুকতে গেলেই বেশির ভাগ সময় ফসকে যায়।" },
+      { en: "In a jam, brake first and look second. Slowing down turns a hard crash into a small bump that doesn't count towards the garage.", bn: "জ্যামে আগে ব্রেক, তারপর ফাঁক খোঁজা। গতি কমালে জোরের ধাক্কা ছোট ঝাঁকি হয়ে যায়, যেটা গ্যারেজের হিসাবে পড়ে না।" },
+      { en: "Water won't cost you money, but steering gets slippery for a moment. Straighten up before you drive through it.", bn: "পানিতে টাকা কাটে না, তবে একটু সময় স্টিয়ারিং পিছলায়। পানিতে নামার আগে সোজা হয়ে নিন।" },
+    ],
+    faq: [
+      {
+        q: { en: "How is the fare worked out?", bn: "ভাড়া কীভাবে হিসাব হয়?" },
+        a: {
+          en: "Each drop pays a base fare plus an amount for the distance, and some passengers pay more than others. The tip is up to ৳60, depending on how much patience is left. Every bump takes ৳20 away.",
+          bn: "প্রতিবার নামালে মূল ভাড়ার সাথে দূরত্বের টাকা যোগ হয়, আর কিছু যাত্রী অন্যদের চেয়ে বেশি দেন। কতটা ধৈর্য বাকি, তার ওপর সর্বোচ্চ ৳৬০ বকশিশ। প্রতিটা ধাক্কায় ৳২০ কাটা যায়।",
+        },
+      },
+      {
+        q: { en: "Do I need to download CNG Driver?", bn: "সিএনজি ড্রাইভার কি ডাউনলোড করতে হয়?" },
+        a: {
+          en: "No. The whole drive runs inside your phone or computer's browser. There is no app and no account, and your best earning is saved on this device only.",
+          bn: "না। পুরো গেম চলে আপনার ফোন বা কম্পিউটারের ব্রাউজারেই। কোনো অ্যাপ বা অ্যাকাউন্ট নেই, আর সেরা আয় শুধু এই ডিভাইসেই থাকে।",
+        },
+      },
+      {
+        q: { en: "What titles can a driver get?", bn: "ড্রাইভার কী কী টাইটেল পেতে পারে?" },
+        a: {
+          en: "Under ৳200 is “First Day on the Road”, from ৳200 “Gap Finder”, from ৳500 “Meter Master”, and from ৳680 you are “King of the Dhaka Road”.",
+          bn: "৳২০০-এর নিচে “রাস্তায় প্রথম দিন”, ৳২০০ থেকে “ফাঁক-সন্ধানী”, ৳৫০০ থেকে “মিটারের ওস্তাদ”, আর ৳৬৮০ থেকে “ঢাকার রাস্তার রাজা”।",
+        },
+      },
+    ],
+  },
+
   "g:traffic-dodge": {
     steps: [
       {

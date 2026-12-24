@@ -4,6 +4,7 @@ import Link from "@/components/i18n/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ChallengeBanner, ChallengeOutcome, ShareActions } from "@/components/games/challenge-ui";
 import { Progress } from "@/components/games/personality-game";
+import { useLandingQuery } from "@/lib/use-landing-query";
 import { useI18n } from "@/components/providers/lang-provider";
 import { ResultCard } from "@/components/share/result-card";
 import { ResultShareKit, useHost, useOrigin } from "@/components/share/result-share-kit";
@@ -21,6 +22,7 @@ import {
   LEVELS,
   MIXED,
   packSeed,
+  parseQuizParams,
   roundPath,
   roundSize,
   scoreRound,
@@ -87,6 +89,13 @@ function parseProgress(raw: string | null, pool: readonly PoolQuestion[]): { con
 }
 
 type Phase = "setup" | "quiz" | "result";
+
+/** The quiz on its own page: reads ?district=&level=&seed= in the browser (page stays static). */
+export function AncholikQuizFromUrl({ pool, districts }: { pool: PoolQuestion[]; districts: QuizDistrict[] }) {
+  const query = useLandingQuery();
+  const initial = useMemo(() => parseQuizParams(Object.fromEntries(new URLSearchParams(query))), [query]);
+  return <AncholikQuizGame key={query} pool={pool} districts={districts} initial={initial} challenge={null} />;
+}
 
 export function AncholikQuizGame({
   pool,

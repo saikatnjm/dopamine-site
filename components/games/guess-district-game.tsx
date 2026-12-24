@@ -4,6 +4,7 @@ import Link from "@/components/i18n/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ChallengeBanner, ChallengeOutcome, ShareActions } from "@/components/games/challenge-ui";
 import { DistrictMap } from "@/components/games/district-map";
+import { useLandingQuery } from "@/lib/use-landing-query";
 import { useI18n } from "@/components/providers/lang-provider";
 import { ResultCard } from "@/components/share/result-card";
 import { ResultShareKit, useHost, useOrigin } from "@/components/share/result-share-kit";
@@ -13,7 +14,7 @@ import { DISTRICT_SHAPES } from "@/data/dialects/map";
 import { divisionOf } from "@/data/divisions";
 import { gdCopy as copy, promptFor, rankInfo, rightLines, wrongLines } from "@/data/games/guess-district";
 import { track } from "@/lib/analytics";
-import { challengePath, type FriendChallenge } from "@/lib/challenge";
+import { challengePath, legacyChallenge, type FriendChallenge } from "@/lib/challenge";
 import { bdDateKey, formatCountdown, getPinnedKey, msUntilNextDay, nowSecond, repinDaily, subscribePinned, subscribeSecond } from "@/lib/daily";
 import type { ClueLite } from "@/lib/district-clues";
 import {
@@ -29,7 +30,7 @@ import {
   type Question,
 } from "@/lib/games/guess-district";
 import { parseGdRecord, readGdRaw, recordGd, subscribeGd } from "@/lib/games/guess-district-daily";
-import { createBestStore, prefersReducedMotion } from "@/lib/games/shared";
+import { createBestStore, decodeScore, decodeSeed, prefersReducedMotion } from "@/lib/games/shared";
 import { fmt, num, t, type Lang } from "@/lib/i18n/core";
 import { hashString, newSeed } from "@/lib/random";
 import type { ResultCardData } from "@/lib/result-card";
@@ -44,6 +45,13 @@ type Mode = "daily" | "practice" | "challenge";
 type Phase = "intro" | "quiz" | "result";
 
 const districtName = (id: string, lang: Lang) => t(NAME.get(id) ?? id, lang);
+
+/** The game on its own page: reads a legacy ?seed=&s= link in the browser (page stays static). */
+export function GuessDistrictFromUrl({ clues }: { clues: ClueLite[] }) {
+  const params = new URLSearchParams(useLandingQuery());
+  const challenge = legacyChallenge(GAME_SLUG, decodeSeed(params.get("seed")), decodeScore(params.get("s")));
+  return <GuessDistrictGame key={challenge ? "challenge" : "own"} clues={clues} challenge={challenge} />;
+}
 
 export function GuessDistrictGame({ clues, challenge }: { clues: ClueLite[]; challenge: FriendChallenge | null }) {
   const { lang } = useI18n();

@@ -1,11 +1,11 @@
 import Link from "@/components/i18n/link";
 import { notFound } from "next/navigation";
-import { PersonalityGame, type SharedPersonality } from "@/components/games/personality-game";
+import { PersonalityFromUrl } from "@/components/games/personality-game";
 import { RelatedLinks } from "@/components/related/related-links";
 import { accentText, chip } from "@/components/ui/styles";
 import { getGame } from "@/data/games";
 import { gameIsPlayable } from "@/lib/activities";
-import { decodeAnswers, GAME_SLUG, isResultId, resultFor } from "@/lib/games/personality";
+import { GAME_SLUG } from "@/lib/games/personality";
 import { fmt, num, t } from "@/lib/i18n/core";
 import { getI18n } from "@/lib/i18n/server";
 import { absoluteUrl } from "@/lib/site";
@@ -15,21 +15,14 @@ import { activityLd } from "@/lib/seo";
 import { gameMetadata } from "@/lib/seo-pages";
 import { HowToPlay } from "@/components/seo/how-to";
 
-type Props = { searchParams: Promise<{ a?: string | string[]; r?: string | string[] }> };
-
 const game = getGame(GAME_SLUG);
 
 export const generateMetadata = () => gameMetadata(GAME_SLUG);
 
-export default async function PersonalityPage({ searchParams }: Props) {
+export default async function PersonalityPage() {
   if (!game) notFound();
-  const [params, { lang, d }] = await Promise.all([searchParams, getI18n()]);
+  const { lang, d } = await getI18n();
 
-  // Shared link: ?a=<8 answer letters>&r=<result id>. The stored result id wins
-  // (later tuning never changes a shared result); invalid links are ignored.
-  const answers = decodeAnswers(params.a);
-  const r = Array.isArray(params.r) ? params.r[0] : params.r;
-  const friend: SharedPersonality | null = answers ? { answers, result: isResultId(r) ? r : resultFor(answers) } : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -55,7 +48,7 @@ export default async function PersonalityPage({ searchParams }: Props) {
         </h1>
         <p className="mt-2 text-lg text-ink-muted">{t(game.description, lang)}</p>
       </header>
-      <PersonalityGame friend={friend} />
+      <PersonalityFromUrl />
       {gameIsPlayable("ancholik-quiz") && (
         <nav className="mt-8 flex flex-wrap gap-3">
           <Link href="/games/ancholik-quiz" className={chip}>

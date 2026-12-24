@@ -34,6 +34,8 @@ export const CHALLENGE_GAMES = {
   "kacher-guti": { code: "kg", maxScore: 20 },
   // seed = shuffle · opponent (lib/games/latim-fight.ts), score = latims won × 100 + kop bonuses
   "latim-fight": { code: "lt", maxScore: 1_000 },
+  // score = taka earned in a 90-second run
+  "cng-driver": { code: "dr", maxScore: 5_000 },
 } as const;
 
 export type ChallengeGame = keyof typeof CHALLENGE_GAMES;

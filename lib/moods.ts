@@ -42,6 +42,7 @@ const MOOD_KEYS: Record<MoodId, readonly string[]> = {
     "x:food-delivery-simulator",
   ],
   challenge: [
+    "g:cng-driver",
     "g:traffic-boss",
     "g:book-cricket",
     "g:kacher-guti",
@@ -55,6 +56,7 @@ const MOOD_KEYS: Record<MoodId, readonly string[]> = {
   ],
   test: ["p:dhaka-person", "g:guess-district", "g:which-region", "g:personality", "g:dont-tap", "g:tea-balance", "g:traffic-controller", "g:bazar-bargain", "g:cng-catch"],
   dhaka: [
+    "g:cng-driver",
     "x:dhaka-cng-simulator",
     "x:dhaka-bus-simulator",
     "x:house-rent-simulator",

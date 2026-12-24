@@ -1,6 +1,6 @@
 import Link from "@/components/i18n/link";
 import { notFound } from "next/navigation";
-import { WordMapExplorer } from "@/components/dialects/word-map-explorer";
+import { WordMapFromUrl } from "@/components/dialects/word-map-explorer";
 import { RelatedLinks } from "@/components/related/related-links";
 import { accentText, chip } from "@/components/ui/styles";
 import { getGame } from "@/data/games";
@@ -18,20 +18,17 @@ import { HowToPlay } from "@/components/seo/how-to";
 const SLUG = "word-map";
 const game = getGame(SLUG);
 
-type Props = { searchParams: Promise<{ c?: string | string[] }> };
-
 export const generateMetadata = () => gameMetadata(SLUG);
 
-export default async function WordMapPage({ searchParams }: Props) {
+export default async function WordMapPage() {
   if (!game) notFound();
-  const [params, { lang, d }] = await Promise.all([searchParams, getI18n()]);
+  const { lang, d } = await getI18n();
   const concepts = conceptsByCoverage(1).map(conceptLite);
   const regions = listRegions();
   if (concepts.length === 0) notFound();
 
-  // ?c=<concept id> opens that word; anything else falls back to the cat (or the best-covered word).
-  const raw = Array.isArray(params.c) ? params.c[0] : params.c;
-  const initial = concepts.find((c) => c.id === raw)?.id ?? concepts.find((c) => c.id === "cat")?.id ?? concepts[0]!.id;
+  // Opens on the cat (or the best-covered word); ?c=<concept id> is read in the browser.
+  const initial = concepts.find((c) => c.id === "cat")?.id ?? concepts[0]!.id;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -53,7 +50,7 @@ export default async function WordMapPage({ searchParams }: Props) {
         </h1>
         <p className="mt-2 text-lg text-ink-muted">{t(copy.lead, lang)}</p>
       </header>
-      <WordMapExplorer concepts={concepts} regions={regions.map(regionLite)} forms={publicForms()} initialConcept={initial} />
+      <WordMapFromUrl concepts={concepts} regions={regions.map(regionLite)} forms={publicForms()} initialConcept={initial} />
 
       {/* Crawlable links to every region page. */}
       <nav aria-label={t(copy.regionsHeading, lang)} className="mt-8">

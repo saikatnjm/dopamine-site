@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
-import { LatimFightGame } from "@/components/games/latim-fight-game";
+import { GameFromUrl } from "@/components/games/game-from-url";
 import { accentText } from "@/components/ui/styles";
 import { getGame } from "@/data/games";
-import { legacyChallenge } from "@/lib/challenge";
-import { decodeScore, decodeSeed } from "@/lib/games/shared";
 import { GAME_SLUG } from "@/lib/games/latim-fight";
 import { fmt, num, t } from "@/lib/i18n/core";
 import { getI18n } from "@/lib/i18n/server";
@@ -15,20 +13,14 @@ import { activityLd } from "@/lib/seo";
 import { gameMetadata } from "@/lib/seo-pages";
 import { HowToPlay } from "@/components/seo/how-to";
 
-type Props = { searchParams: Promise<{ seed?: string | string[]; s?: string | string[] }> };
-
 const game = getGame(GAME_SLUG);
 
 export const generateMetadata = () => gameMetadata(GAME_SLUG);
 
-export default async function LatimFightPage({ searchParams }: Props) {
+export default async function LatimFightPage() {
   if (!game) notFound();
-  const [params, { lang, d }] = await Promise.all([searchParams, getI18n()]);
+  const { lang, d } = await getI18n();
 
-  // Shared link: ?seed=<base36>&s=<score> → same scenario + friend's score to beat.
-  const seed = decodeSeed(params.seed);
-  const score = decodeScore(params.s);
-  const challenge = legacyChallenge(GAME_SLUG, seed, score);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -57,7 +49,7 @@ export default async function LatimFightPage({ searchParams }: Props) {
         </h1>
         <p className="mt-2 text-lg text-ink-muted">{t(game.description, lang)}</p>
       </header>
-      <LatimFightGame challenge={challenge} />
+      <GameFromUrl slug={GAME_SLUG} />
       <HowToPlay activity={`g:${GAME_SLUG}`} name={t(game.title, lang)} />
       <RelatedLinks current={`g:${GAME_SLUG}`} />
     </main>

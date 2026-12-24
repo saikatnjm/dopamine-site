@@ -34,6 +34,14 @@ export const siteConfig = {
   contactEmail: contactEmail && contactEmail.includes("@") ? contactEmail : null,
 } as const;
 
+/** Public site token (visible in the page source by design) for hottogol.vercel.app. */
+const CLOUDFLARE_BEACON_TOKEN = "e16d8b3a151c495eb44c06fcfe97915c";
+
+/** Cloudflare Web Analytics token: on for the Vercel production site only, so previews and local runs are not counted. */
+export function getCloudflareBeaconToken(): string | null {
+  return process.env.VERCEL_ENV === "production" ? CLOUDFLARE_BEACON_TOKEN : null;
+}
+
 export function absoluteUrl(path = "/"): string {
   return new URL(path, siteConfig.url).toString();
 }
