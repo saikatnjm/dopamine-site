@@ -23,7 +23,7 @@ Status values: `idea` → `planned` (plan file written) → `building` → `ship
 | Phase 48 | [Latim Fight](2026-10-26-phase-48-latim-fight.md): লাটিম battle vs the computer (বেল্লা পার + ঘর কোপ) | Owner's pick. Reuses the Phase 47 engine, so build after 47 is merged | shipped (#40) |
 | Phase 49 | [Pro-level SEO](2026-10-26-phase-49-seo.md): metadata helper, OG images, structured data, Bangla `/bn` URLs + hreflang, how-to/FAQ content for every game | Owner request. Google only sees English today (Bangla is a cookie) | shipped (A #41, B #43, C in #44) |
 | Phase 50 | [Blog](2026-10-26-phase-50-blog.md): researched articles in the main menu (traditional game rules, 64 districts list, dialect words), each linking into a game | Owner request (SEO). Captures informational searches game pages can't. Build after Phase 49 step B | shipped (#44; 3 drafts await the owner) |
-| Phase 51 | [CNG Driver](2026-12-25-phase-51-cng-driver.md): drive a CNG through Dhaka traffic, pick up passengers, earn the fare | Searchers already look for a driving game ("cng simulator bangladesh", "dhaka bus simulator") and land on a text story | planned (awaiting owner approval) |
+| Phase 51 | [CNG Driver](2026-12-25-phase-51-cng-driver.md): drive a CNG through Dhaka traffic, pick up passengers, earn the fare | Searchers already look for a driving game ("cng simulator bangladesh", "dhaka bus simulator") and land on a text story | building (`feat/cng-driver`) |
 
 Phases 44 and 46 reuse the 64-district SVG map from Phase 43 (`data/dialects/map.ts`), which is on
 `main` since #35. Phase 46 should also reuse Phase 44's district map component, divisions data and

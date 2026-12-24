@@ -71,6 +71,7 @@ export const worlds: readonly World[] = [
       { kind: "game", slug: "traffic-boss", zone: { en: "👹 Boss", bn: "👹 বস" } },
       { kind: "game", slug: "dont-tap", zone: { en: "🎮 Reaction", bn: "🎮 রিঅ্যাকশন" } },
       { kind: "game", slug: "cng-catch", zone: { en: "🛺 Reflex", bn: "🛺 রিফ্লেক্স" } },
+      { kind: "game", slug: "cng-driver", zone: { en: "🛺 Driving", bn: "🛺 ড্রাইভিং" } },
       { kind: "game", slug: "traffic-dodge", zone: { en: "🚗 Dodge", bn: "🚗 ডজ" } },
       { kind: "game", slug: "chicken-crossing", zone: { en: "🐔 Crossing", bn: "🐔 ক্রসিং" } },
       { kind: "game", slug: "tea-balance", zone: { en: "☕ Balance", bn: "☕ ব্যালেন্স" } },

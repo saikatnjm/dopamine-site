@@ -1,6 +1,6 @@
 # Phase 51 plan: CNG Driver (সিএনজি ড্রাইভার)
 
-**Status:** planned, awaiting owner approval · **Route:** `/games/cng-driver` · **Challenge code:** `dr` (unused as of 2026-12-25)
+**Status:** built on `feat/cng-driver` (owner approved 2026-12-25: canvas 2.5D, name "CNG Driver"); shipped differences are in AGENTS.md · **Route:** `/games/cng-driver` · **Challenge code:** `dr` (unused as of 2026-12-25)
 
 ## 1. Why this game
 
@@ -59,6 +59,16 @@ Endings, ranks and passenger ids are permanent. Suggested ranks by taka: `learne
 
 5,000 seeds with a human-like bot (reaction 250 ms, some missed lanes): median 3–4 trips, about 25 % of runs end at
 the garage, an idle player crashes out within 20 s. Record the numbers in AGENTS.md.
+
+### Bot results (2026-12-25, final numbers)
+
+| Bot | Seeds | Garage | Trips (median) | Taka p10 / p50 / p90 / max | Bumps |
+|---|---|---|---|---|---|
+| idle (never steers) | 200 | 100 % (median 34 s) | 0 | 0 / 0 / 0 / 190 | 3.7 |
+| human-like | 600 | 28 % | 3 | 140 / 410 / 600 / 745 | 2.8 |
+| careful | 400 | 12 % | 3 | 170 / 390 / 630 / 805 | 2.2 |
+
+Ranks for the human-like bot: learner 15 %, lane-finder 59 %, meter-master 23 %, road-king 3 %.
 
 ## 7. Later, if it does well
 

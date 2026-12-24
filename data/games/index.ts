@@ -420,7 +420,25 @@ export const games: Game[] = [
       description: "Play latim (spinning top) fight online: wind, throw and knock the other latim out of the circle. 3 opponents, a ghor kop finisher and friend challenges.",
     },
   },
-
+  {
+    slug: "cng-driver",
+    title: { en: "CNG Driver", bn: "সিএনজি ড্রাইভার" },
+    tagline: { en: "90 seconds, one CNG, and passengers who are all late.", bn: "৯০ সেকেন্ড, একটা সিএনজি, আর সবারই দেরি হয়ে গেছে।" },
+    description: {
+      en: "Drive a CNG through Dhaka traffic: steer through jams, dodge buses, potholes and cows, pick passengers up on the left and drop them before their patience runs out. Your score is the taka you earn.",
+      bn: "ঢাকার ট্রাফিকে সিএনজি চালান: জ্যামের ফাঁক গলে বেরোন, বাস, গর্ত আর গরু এড়ান, বাঁ পাশ থেকে যাত্রী তুলে ধৈর্য শেষ হওয়ার আগেই নামিয়ে দিন। যত টাকা আয়, তত স্কোর।",
+    },
+    emoji: "🛺",
+    accent: "marigold",
+    durationSec: 90,
+    category: "bangladesh",
+    mechanic: "reflex",
+    tags: ["cng", "traffic", "money"],
+    seo: {
+      title: "CNG Driver — Dhaka CNG Driving Game Online",
+      description: "Drive a CNG auto-rickshaw through Dhaka traffic in your browser. Pick up passengers, dodge buses and potholes, earn taka in 90 seconds. Free, no download.",
+    },
+  },
 ];
 
 /**

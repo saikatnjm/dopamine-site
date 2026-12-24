@@ -38,6 +38,7 @@ const GAMES: Record<ChallengeGame, ComponentType<GameProps>> = {
   "guess-district": GuessDistrictChallenge,
   "kacher-guti": dynamic(() => import("@/components/games/kacher-guti-game").then((m) => m.KacherGutiGame)),
   "latim-fight": dynamic(() => import("@/components/games/latim-fight-game").then((m) => m.LatimFightGame)),
+  "cng-driver": dynamic(() => import("@/components/games/cng-driver-game").then((m) => m.CngDriverGame)),
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

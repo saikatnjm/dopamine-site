@@ -18,6 +18,7 @@ const GAMES = {
   "chaos-machine": dynamic<GameProps>(() => import("@/components/games/chaos-machine-game").then((m) => m.ChaosMachineGame)),
   "chicken-crossing": dynamic<GameProps>(() => import("@/components/games/chicken-crossing-game").then((m) => m.ChickenCrossingGame)),
   "cng-catch": dynamic<GameProps>(() => import("@/components/games/cng-catch-game").then((m) => m.CngCatchGame)),
+  "cng-driver": dynamic<GameProps>(() => import("@/components/games/cng-driver-game").then((m) => m.CngDriverGame)),
   "delivery-sim": dynamic<GameProps>(() => import("@/components/games/delivery-sim-game").then((m) => m.DeliverySimGame)),
   "dont-tap": dynamic<GameProps>(() => import("@/components/games/dont-tap-game").then((m) => m.DontTapGame)),
   "kacher-guti": dynamic<GameProps>(() => import("@/components/games/kacher-guti-game").then((m) => m.KacherGutiGame)),

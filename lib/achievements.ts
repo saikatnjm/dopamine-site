@@ -261,6 +261,21 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     unlocks: (e) => isGame(e, "kacher-guti") && e.params.outcome === "clean-sweep",
   },
   {
+    id: "five-trips",
+    emoji: "🧾",
+    title: { en: "Meter's Running", bn: "মিটার চলছে" },
+    description: { en: "Finish 5 trips in one CNG Driver run.", bn: "সিএনজি ড্রাইভারে এক রাউন্ডে ৫টা ট্রিপ শেষ করুন।" },
+    unlocks: (e) => isGame(e, "cng-driver") && num(e.params.trips) >= 5,
+  },
+  {
+    id: "smooth-ride",
+    emoji: "🎂",
+    title: { en: "The Cake Survived", bn: "কেক অক্ষত" },
+    description: { en: "Finish a CNG Driver run with at least 2 trips and not a single bump.", bn: "সিএনজি ড্রাইভারে অন্তত ২টা ট্রিপ, একটাও ধাক্কা ছাড়া।" },
+    hidden: true,
+    unlocks: (e) => isGame(e, "cng-driver") && e.params.outcome === "time" && num(e.params.trips) >= 2 && e.params.bumps === 0,
+  },
+  {
     id: "latim-king",
     emoji: "🌀",
     title: { en: "Latim King", bn: "লাটিম সম্রাট" },
