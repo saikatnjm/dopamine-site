@@ -604,10 +604,10 @@ The regional-language content is the main attraction; the personality test is se
 8. Analytics = GA4, plus Cloudflare Web Analytics for page views and speed (owner, 2026-12-25;
    `components/analytics/cloudflare-analytics.tsx`, production only). Do NOT add Vercel Analytics (owner decision). Site will be monetized later (Vercel Hobby is
    non-commercial → move to Vercel Pro or Cloudflare before ads).
-9. No creator credit or GitHub/ownership link anywhere on the site: no badge,
-   no "Made by" footer line, no author/founder links in structured data
-   (owner, 2026-10-26; replaces the earlier "always credit the creator" rule).
-   The README has no creator credit either (owner, 2026-10-26).
+9. Maker links (owner, 2026-12-25; replaces the 2026-10-26 "no creator credit" rule): the footer has
+   "Star on GitHub" and "Buy me a coffee" (`lib/maker-links.ts`), and the browser console shows the
+   maker's signature (`components/navigation/console-signature.tsx`). Still no floating badge, no byline on
+   articles, and no author/founder links in structured data.
 10. Site URL: `NEXT_PUBLIC_SITE_URL` in Vercel; falls back to Vercel's production
     domain, never localhost, on Vercel (`lib/site.ts`).
 11. Follow the core instructions in this file. Match model to task: hand

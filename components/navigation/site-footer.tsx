@@ -3,6 +3,7 @@ import { GUIDE_SLUGS, guides } from "@/data/guides";
 import { blogInMenu, visiblePosts } from "@/lib/blog-content";
 import { t } from "@/lib/i18n/core";
 import { getI18n } from "@/lib/i18n/server";
+import { MAKER_LINKS } from "@/lib/maker-links";
 import { siteConfig } from "@/lib/site";
 
 export async function SiteFooter() {
@@ -82,8 +83,24 @@ export async function SiteFooter() {
         </nav>
       </div>
       <div className="border-t border-bg/15">
-        <div className="mx-auto flex w-full max-w-5xl justify-center px-4 py-5 text-center text-xs sm:justify-start sm:text-left">
+        <div className="mx-auto flex w-full max-w-5xl justify-center flex-wrap items-center gap-3 px-4 py-5 text-xs sm:justify-between">
           <p className="opacity-60">© {siteConfig.name}</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {[
+              { href: MAKER_LINKS.repo, label: d.footerStar, look: "bg-surface" },
+              { href: MAKER_LINKS.coffee, label: d.footerCoffee, look: "bg-marigold" },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex min-h-11 items-center rounded-pill px-4 text-sm font-extrabold text-ink hover:-rotate-1 ${l.look}`}
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

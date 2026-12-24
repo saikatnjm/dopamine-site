@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Noto_Sans_Bengali } from "next/font/google";
 import { AchievementToaster } from "@/components/achievements/achievement-toaster";
 import { ActivityViewTracker } from "@/components/analytics/activity-view-tracker";
+import { ConsoleSignature } from "@/components/navigation/console-signature";
 import { CloudflareAnalytics } from "@/components/analytics/cloudflare-analytics";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { SiteFooter } from "@/components/navigation/site-footer";
@@ -96,6 +97,7 @@ export default async function RootLayout({
           <SiteFooter />
           <AchievementToaster />
           <RecentPlaysRecorder />
+          <ConsoleSignature />
         </LangProvider>
         <GoogleAnalytics />
         <CloudflareAnalytics />
