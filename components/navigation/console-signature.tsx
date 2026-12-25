@@ -36,6 +36,7 @@ export function ConsoleSignature() {
       console.log(`%c${SLOTH}`, "color:#9a5b00;font-family:monospace;line-height:1.15");
       console.log("%cThe sloth is still faster than Dhaka traffic. 🦥", "font-style:italic");
       console.log(`⭐ Star it: ${MAKER_LINKS.repo}`);
+      console.log(`👋 More of my work: ${MAKER_LINKS.portfolio}`);
       console.log(`☕ Buy me a coffee: ${MAKER_LINKS.coffee}`);
     } catch {
       // a console is never worth breaking the page for

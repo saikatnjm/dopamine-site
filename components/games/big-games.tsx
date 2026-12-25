@@ -25,7 +25,7 @@ export function BigGames({ lang, from }: { lang: Lang; from: "home" | "games" })
         <ul className="mt-5 grid gap-6 md:grid-cols-3">
           {bigGames.map((g) => (
             <li key={g.slug}>
-              <BigGameCard game={g} lang={lang} />
+              <BigGameCard game={g} lang={lang} eager={from === "games"} />
             </li>
           ))}
         </ul>
@@ -34,7 +34,8 @@ export function BigGames({ lang, from }: { lang: Lang; from: "home" | "games" })
   );
 }
 
-function BigGameCard({ game: g, lang }: { game: BigGame; lang: Lang }) {
+/** `eager`: the picture is near the top of the page, so load it at once. */
+function BigGameCard({ game: g, lang, eager }: { game: BigGame; lang: Lang; eager: boolean }) {
   const d = getDictionary(lang);
   const title = t(g.title, lang);
   return (
@@ -43,10 +44,10 @@ function BigGameCard({ game: g, lang }: { game: BigGame; lang: Lang }) {
         {g.live ? (
           // The play button below is the accessible link; this one is for thumbs and mice.
           <a href={t(g.url, lang)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden>
-            <BigGamePicture game={g} lang={lang} />
+            <BigGamePicture game={g} lang={lang} eager={eager} />
           </a>
         ) : (
-          <BigGamePicture game={g} lang={lang} />
+          <BigGamePicture game={g} lang={lang} eager={eager} />
         )}
         {!g.live && (
           <span className="absolute right-3 top-3 rotate-3 rounded-pill border-2 border-ink bg-marigold px-3 py-0.5 text-sm font-extrabold shadow-pop">

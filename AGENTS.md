@@ -621,7 +621,8 @@ The regional-language content is the main attraction; the personality test is se
    non-commercial → move to Vercel Pro or Cloudflare before ads).
 9. Maker links (owner, 2026-12-25; replaces the 2026-10-26 "no creator credit" rule): the footer has
    "Star on GitHub" and "Buy me a coffee" (`lib/maker-links.ts`), and the browser console shows the
-   maker's signature (`components/navigation/console-signature.tsx`). Still no floating badge, no byline on
+   maker's signature (`components/navigation/console-signature.tsx`): ASCII name, ASCII sloth, one funny line, portfolio
+   and coffee links (the portfolio is console only). Still no floating badge, no byline on
    articles, and no author/founder links in structured data.
 10. Site URL: `NEXT_PUBLIC_SITE_URL` in Vercel; falls back to Vercel's production
     domain, never localhost, on Vercel (`lib/site.ts`).
