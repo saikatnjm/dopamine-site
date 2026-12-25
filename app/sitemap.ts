@@ -4,6 +4,7 @@ import { publishedPosts } from "@/lib/blog-content";
 import { LANGS } from "@/lib/i18n/core";
 import { localePath } from "@/lib/i18n/paths";
 import { absoluteUrl } from "@/lib/site";
+import { liveBigGames } from "@/data/big-games";
 import { GAME_HREF_OVERRIDES, listGames } from "@/data/games";
 import { GUIDE_SLUGS } from "@/data/guides";
 import { gameIsPlayable } from "@/lib/activities";
@@ -53,6 +54,8 @@ function pages(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    // Intro pages of the big games that are live (teasers stay out).
+    ...liveBigGames().map((g) => ({ url: absoluteUrl(`/games/${g.slug}`), changeFrequency: "monthly" as const, priority: 0.9 })),
     // Dialect region pages, once they hold enough sourced words to be useful.
     ...listRegions()
       .filter((r) => formsForRegion(r.id).length >= REGION_INDEX_MIN)

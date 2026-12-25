@@ -1,3 +1,4 @@
+import { getBigGame } from "@/data/big-games";
 import { getGame } from "@/data/games";
 import { guides, type GuideSlug } from "@/data/guides";
 import { PAGE_SEO, type PageSeoId } from "@/data/seo";
@@ -24,6 +25,19 @@ export function gameOgImage(slug: string) {
     emoji: g.emoji,
     title: t(g.tagline, "en"),
     subtitle: short(g.seo.description),
+    cta: "Play free",
+    accent: g.accent,
+  });
+}
+
+export function bigGameOgImage(slug: string) {
+  const g = getBigGame(slug);
+  if (!g) throw new Error(`bigGameOgImage: no live big game "${slug}"`);
+  return renderOgCard({
+    eyebrow: "🎮 A Hottogol game",
+    emoji: g.emoji,
+    title: t(g.title, "en"),
+    subtitle: short(g.seo.en.description),
     cta: "Play free",
     accent: g.accent,
   });

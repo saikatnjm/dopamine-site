@@ -60,6 +60,7 @@ components/
   analytics/             GoogleAnalytics (GA4 + Consent Mode defaults)
 data/
   categories.ts
+  big-games.ts           "বড় গেম": Hottogol games on their own sites (address, live flag, intro text)
   upcoming.ts            "Cooking…" teaser cards (not playable, not in sitemap)
   divisions.ts           8 divisions → 64 districts (validated at import)
   seo.ts                 search titles + descriptions for the site's own pages (PAGE_SEO, NOINDEX_PAGES)
@@ -304,6 +305,15 @@ components/games/        game cards + client game components
     - Poster: `lib/district-poster.ts`.
   - **Events:** `game_start` (first toggle), `game_complete` {score, result} (once per count per session), `game_share`. Never send district ids (location history is personal).
   - **Hot right now:** in `data/hot.ts` while the district-map trend lasts. Remove it when the trend fades.
+
+## Big games (`data/big-games.ts`, home + `/games`)
+
+- **What:** longer games that are Hottogol products but have their own site and code (Shakrain, Launch Sareng, Dhulomakha Bikel). Hottogol only links to them. They aren't in `data/games` or `listActivities()`, so roulette, moods, achievements, challenges and search of activities don't include them.
+- **Making one live:** set `live: true` and `url`. Nothing else: the card links, and the intro page `/games/<slug>` (`app/[lang]/games/[slug]`), share image and sitemap entry appear. Slugs must not clash with `data/games`; never rename one once live.
+- **Not live:** the card says "আসছে" and links nowhere, there is no page or sitemap entry, and `url` is `null`. Never write a planned address in this public repo: until it's registered, a stranger could take it. `tests/big-games.test.ts` checks this, plus picture, how-to text and search text for every game.
+- **Pictures:** real screenshots, 800×450 WebP in `public/big-games/`, served as they are (`unoptimized`).
+- **Clicks on play:** `recommendation_click` {source: "big_games", from: home | games | intro, activity: "big:<slug>"} through `TrackClicks`, which also takes full addresses of other sites.
+- Dhulomakha Bikel has marbles and latim like Kacher Guti and Latim Fight: its card leads with danguli and the village afternoon, and its FAQ says how it differs.
 
 ## Regional language games (Phases 42–43)
 
@@ -631,6 +641,9 @@ The regional-language content is the main attraction; the personality test is se
     and list it in `docs/plans/2026-10-25-ideas-backlog.md` (index + idea pool).
     Build chats implement from that plan, ask its open questions first, and
     update the plan's Status line + the backlog index when starting and shipping.
+
+16. Every game made by the owner is a Hottogol product (owner, 2026-12-25), including those on their own sites:
+    each one is listed on Hottogol (`data/big-games.ts` for separate sites) and says inside the game that it's a Hottogol product.
 
 ## Phase status
 

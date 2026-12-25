@@ -7,7 +7,7 @@ import { stripLang } from "@/lib/i18n/paths";
 /**
  * Wraps server-rendered activity cards and reports which one was clicked as
  * `recommendation_click` {source, from, activity, position}. `hrefs` maps a
- * card's path to its activity key.
+ * card's path (or, for another site, its full address) to its activity key.
  */
 export function TrackClicks({ source, from, hrefs, children }: { source: string; from: string; hrefs: Readonly<Record<string, string>>; children: ReactNode }) {
   return (
@@ -15,10 +15,11 @@ export function TrackClicks({ source, from, hrefs, children }: { source: string;
       onClickCapture={(e) => {
         const a = (e.target as HTMLElement).closest("a");
         if (!a) return;
-        const path = stripLang(new URL(a.href).pathname);
-        const activity = hrefs[path];
+        const url = new URL(a.href);
+        const target = url.origin === window.location.origin ? stripLang(url.pathname) : a.href;
+        const activity = hrefs[target];
         if (!activity) return;
-        const position = Object.keys(hrefs).indexOf(path) + 1;
+        const position = Object.keys(hrefs).indexOf(target) + 1;
         track("recommendation_click", { source, from, activity, position });
       }}
     >

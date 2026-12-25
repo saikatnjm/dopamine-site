@@ -6,19 +6,18 @@ import { HOW_TO } from "@/data/how-to";
 import { articleFor } from "@/lib/blog-content";
 import { fmt, t } from "@/lib/i18n/core";
 import { getI18n } from "@/lib/i18n/server";
+import type { HowTo } from "@/lib/how-to";
 
 /**
- * "How to play" + tips + FAQ under an activity (Phase 49 step C). Server-rendered,
- * no client JS; FAQPage JSON-LD matches the visible questions.
+ * "How to play" + tips + FAQ under an activity (Phase 49 step C), from data/how-to.
  */
 export async function HowToPlay({ activity, name }: { activity: string; name: string }) {
   const h = HOW_TO[activity];
   if (!h) return null;
-  const { lang, d } = await getI18n();
-  const id = `how-${activity.replace(/[^a-z0-9]/g, "-")}`;
+  const { d, lang } = await getI18n();
   const article = articleFor(activity);
   return (
-    <section aria-labelledby={id} className="mt-12">
+    <HowToContent id={`how-${activity.replace(/[^a-z0-9]/g, "-")}`} name={name} howTo={h}>
       {article && (
         <TrackClicks source="game_article" from={activity} hrefs={{ [`/blog/${article.slug}`]: `blog:${article.slug}` }}>
           <p className="mb-8 font-bold">
@@ -28,6 +27,16 @@ export async function HowToPlay({ activity, name }: { activity: string; name: st
           </p>
         </TrackClicks>
       )}
+    </HowToContent>
+  );
+}
+
+/** The section itself. Server-rendered, no client JS; FAQPage JSON-LD matches the visible questions. */
+export async function HowToContent({ id, name, howTo: h, children }: { id: string; name: string; howTo: HowTo; children?: React.ReactNode }) {
+  const { lang, d } = await getI18n();
+  return (
+    <section aria-labelledby={id} className="mt-12">
+      {children}
       <JsonLd
         ld={{
           "@type": "FAQPage",
