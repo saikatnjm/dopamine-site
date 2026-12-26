@@ -1,4 +1,5 @@
 import Link from "@/components/i18n/link";
+import { BigGames } from "@/components/games/big-games";
 import { GameCard } from "@/components/games/game-card";
 import { chip } from "@/components/ui/styles";
 import { GAME_HREF_OVERRIDES, listGames } from "@/data/games";
@@ -23,7 +24,6 @@ export default async function GamesPage() {
       <h1 className="font-display text-4xl font-extrabold sm:text-5xl">
         {d.gamesTitle} <span aria-hidden>🎮</span>
       </h1>
-      <p className="mt-2 text-lg text-ink-muted">{d.gamesSub}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <Link href="/achievements" className={chip}>
           {d.achLink}
@@ -32,7 +32,12 @@ export default async function GamesPage() {
           {d.wordsChip}
         </Link>
       </div>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8">
+        <BigGames lang={lang} from="games" />
+      </div>
+      <h2 className="mt-12 font-display text-3xl font-extrabold sm:text-4xl">{d.smallGamesTitle}</h2>
+      <p className="mt-1 text-ink-muted">{d.gamesSub}</p>
+      <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {games.map((g, i) => (
           <GameCard key={g.slug} game={g} lang={lang} index={i} soon={!gameIsPlayable(g.slug)} />
         ))}

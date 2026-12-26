@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { liveBigGames } from "@/data/big-games";
 import { GAME_HREF_OVERRIDES, listGames } from "@/data/games";
 import { GUIDE_SLUGS } from "@/data/guides";
 import { NOINDEX_PAGES, PAGE_SEO, type PageSeoId } from "@/data/seo";
@@ -34,6 +35,7 @@ function indexable(lang: Lang): Entry[] {
     const seo = regionSeo(r.id, lang)!;
     if (seo.forms >= REGION_INDEX_MIN) add(`region:${r.id}`, seo);
   }
+  for (const g of liveBigGames()) add(`big:${g.slug}`, g.seo[lang]);
   for (const p of publishedPosts()) add(`blog:${p.slug}`, p.seo[lang]);
   return out;
 }

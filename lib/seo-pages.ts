@@ -4,6 +4,7 @@
 
 import type { Metadata } from "next";
 import type { GuideSlug } from "@/data/guides";
+import { getBigGame } from "@/data/big-games";
 import { NOINDEX_PAGES, type PageSeoId } from "@/data/seo";
 import { gameIsPlayable } from "@/lib/activities";
 import { REGION_INDEX_MIN } from "@/lib/dialects/content";
@@ -33,6 +34,13 @@ export async function gameMetadata(slug: string): Promise<Metadata> {
   if (!seo) return {};
   // A dialect game without content yet is a thin page: keep it out of search until it's playable.
   return pageMetadata({ ...seo, path: `/games/${slug}`, lang, noindex: !gameIsPlayable(slug) });
+}
+
+/** Intro page of a live big game (data/big-games.ts). */
+export async function bigGameMetadata(slug: string): Promise<Metadata> {
+  const lang = await getLang();
+  const game = getBigGame(slug);
+  return game ? pageMetadata({ ...game.seo[lang], path: `/games/${slug}`, lang }) : {};
 }
 
 export async function experienceMetadata(slug: string): Promise<Metadata> {

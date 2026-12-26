@@ -1,6 +1,7 @@
 import Link from "@/components/i18n/link";
 import { ComingSoonCard, ExperienceCard } from "@/components/experience/experience-card";
 import { DailyCard } from "@/components/daily/daily-card";
+import { BigGames } from "@/components/games/big-games";
 import { GuessDistrictCard } from "@/components/games/guess-district-card";
 import { DhakaPersonCard } from "@/components/dhaka-person/dhaka-person-card";
 import { ExcuseCard } from "@/components/excuses/excuse-card";
@@ -104,6 +105,11 @@ export default async function HomePage() {
           <GuessDistrictCard />
         </div>
       </section>
+
+      {/* Big games on their own sites (data/big-games.ts) */}
+      <div className="mx-auto max-w-5xl px-4 pb-12">
+        <BigGames lang={lang} from="home" />
+      </div>
 
       {/* Hot right now (hand-picked, data/hot.ts) */}
       <div className="mx-auto max-w-5xl px-4 pb-12">
