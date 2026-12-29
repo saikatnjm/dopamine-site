@@ -313,7 +313,7 @@ components/games/        game cards + client game components
 - **Not live:** the card says "আসছে" and links nowhere, there is no page or sitemap entry, and `url` is `null`. Never write a planned address in this public repo: until it's registered, a stranger could take it. `tests/big-games.test.ts` checks this, plus picture, how-to text and search text for every game.
 - **Pictures:** real screenshots, 800×450 WebP in `public/big-games/`, served as they are (`unoptimized`).
 - **Clicks on play:** `recommendation_click` {source: "big_games", from: home | games | intro, activity: "big:<slug>"} through `TrackClicks`, which also takes full addresses of other sites.
-- Dhulomakha Bikel has marbles and latim like Kacher Guti and Latim Fight: its card leads with danguli and the village afternoon, and its FAQ says how it differs.
+- Dhulomakha Bikel (13 village games, `gramer-khela.pages.dev`) has marbles and latim like Kacher Guti and Latim Fight: its card leads with danguli and the village, and its FAQ says how it differs.
 
 ## Regional language games (Phases 42–43)
 
