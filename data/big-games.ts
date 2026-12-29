@@ -129,37 +129,38 @@ export const bigGames: readonly BigGame[] = [
   },
   {
     slug: "launch-sareng",
-    live: false,
-    url: null,
+    live: true,
+    // One address for both languages: the game has its own language switch and no ?lang= link.
+    url: "https://launch-sareng.pages.dev/",
     title: { en: "Launch Sareng", bn: "লঞ্চের সারেং" },
     teaser: {
-      en: "Night on the river, a full launch, and you at the wheel. Leave the crowded ghat, dodge the chars, and dock without spilling anyone's tea.",
-      bn: "রাতের নদী, ভরা লঞ্চ, আর হাল আপনার হাতে। ভিড়ের ঘাট ছাড়ুন, চর এড়ান, তারপর এমনভাবে ভিড়ান যেন কারও চা না ছলকায়।",
+      en: "An orange paddle steamer, a full deck, and you at the wheel. Sail from Sadarghat to Barishal and beyond, dodge the chars, and dock without spilling anyone's tea.",
+      bn: "কমলা রঙের রকেট স্টিমার, ভরা ডেক, আর হাল আপনার হাতে। সদরঘাট থেকে বরিশাল ছাড়িয়ে চলুন, চর এড়ান, তারপর এমনভাবে ভিড়ান যেন কারও চা না ছলকায়।",
     },
-    picture: "/big-games/launch-sareng.webp",
-    pictureAlt: { en: "Passenger launches lined up at a crowded, lit ghat at night, seen from above", bn: "ওপর থেকে দেখা রাতের ভিড়ের ঘাটে সারি বাঁধা লঞ্চ" },
+    picture: "/big-games/launch-sareng-rocket.webp",
+    pictureAlt: { en: "An orange paddle steamer on a wide river, with a long bridge and a launch ghat behind it", bn: "চওড়া নদীতে কমলা রঙের প্যাডেল স্টিমার, পেছনে লম্বা সেতু আর লঞ্চঘাট" },
     emoji: "🛳️",
     accent: "sky",
     genre: "Simulation",
     about: [
       {
-        en: "You are the sareng, the captain of a Bangladeshi passenger launch at night. Back out of a crowded ghat, read the river, and nose in gently at the next one.",
-        bn: "আপনি সারেং, রাতের এক যাত্রীবাহী লঞ্চের চালক। ভিড়ের ঘাট থেকে পিছিয়ে বের হবেন, নদী বুঝে চলবেন, তারপর পরের ঘাটে আস্তে করে ভিড়াবেন।",
+        en: "You are the sareng, the captain of a Bangladeshi river launch. Back out of a crowded ghat, read the river, and nose in gently at the next one. A trawler and a speedboat are there to try too.",
+        bn: "আপনি সারেং, বাংলাদেশের এক যাত্রীবাহী লঞ্চের চালক। ভিড়ের ঘাট থেকে পিছিয়ে বের হবেন, নদী বুঝে চলবেন, তারপর পরের ঘাটে আস্তে করে ভিড়াবেন। চাইলে ট্রলার আর স্পিডবোটও চালাতে পারেন।",
       },
       {
-        en: "There are three routes, all open from the start: a calm moonlit run, monsoon rain with sudden squalls, and winter fog that clears towards dawn. Nobody ever gets hurt; a failed trip ends on a sandbar with tea.",
-        bn: "পথ তিনটা, শুরু থেকেই সব খোলা: শান্ত চাঁদনি রাত, দমকা বাতাসের আষাঢ়ের বৃষ্টি, আর পৌষের কুয়াশা, যা ভোরের দিকে কাটে। কেউ কখনো আহত হয় না; যাত্রা ভেস্তে গেলে চরে বসে চা।",
+        en: "Twelve short levels run from Sadarghat in Dhaka past Barishal to Swarupkathi, from a first docking to thick fog. Or skip the clock and sail freely between 13 real ghats. Nobody ever gets hurt; a failed trip ends on a sandbar with tea.",
+        bn: "ঢাকার সদরঘাট থেকে বরিশাল হয়ে স্বরূপকাঠি পর্যন্ত ১২টা ছোট লেভেল: শুরু ঘাটে ভিড়ানো শিখে, শেষ ঘন কুয়াশায়। আবার ঘড়ি ছাড়াই ১৩টা আসল ঘাটের মধ্যে ইচ্ছেমতো ঘোরা যায়। কেউ কখনো আহত হয় না; যাত্রা ভেস্তে গেলে চরে বসে চা।",
       },
     ],
     howTo: {
       steps: [
         {
-          en: "Pick a route and read the short briefing: the job, the dangers there, and what ends the trip.",
-          bn: "একটা পথ বেছে নিন, তারপর ছোট ব্রিফিংটা পড়ুন: কাজ কী, সেখানে বিপদ কী, আর কীসে যাত্রা শেষ হয়।",
+          en: "Pick a level and read the short briefing: the job, the dangers there, and what ends the trip. Passing one opens the next.",
+          bn: "একটা লেভেল বেছে নিন, তারপর ছোট ব্রিফিংটা পড়ুন: কাজ কী, সেখানে বিপদ কী, আর কীসে যাত্রা শেষ হয়। একটা পার হলে পরেরটা খোলে।",
         },
         {
-          en: "Drag the wheel to steer and slide the lever for the engine. On a keyboard, use the arrow keys or WASD.",
-          bn: "হাল টেনে লঞ্চ ঘোরান, লিভার ঠেলে ইঞ্জিন চালান। কিবোর্ডে তীর চিহ্ন বা WASD।",
+          en: "Drag the wheel to steer and slide the lever for the engine. On a keyboard, use the arrow keys.",
+          bn: "হাল টেনে লঞ্চ ঘোরান, লিভার ঠেলে ইঞ্জিন চালান। কিবোর্ডে তীর চিহ্ন।",
         },
         {
           en: "Hold the horn (Space) to warn other boats, and drag on the river to aim the searchlight (L).",
@@ -184,8 +185,8 @@ export const bigGames: readonly BigGame[] = [
         {
           q: { en: "How long is one trip?", bn: "একটা যাত্রা কতক্ষণের?" },
           a: {
-            en: "About five to seven minutes, longer than Hottogol's usual one-minute games. You can also practise only the docking.",
-            bn: "পাঁচ থেকে সাত মিনিটের মতো, হট্টগোলের এক মিনিটের গেমগুলোর চেয়ে লম্বা। চাইলে শুধু ঘাটে ভিড়ানোটাও অনুশীলন করা যায়।",
+            en: "The first level gives you four minutes and the longest about seven, so it's slower than Hottogol's usual one-minute games. You can also practise only the docking.",
+            bn: "প্রথম লেভেলে সময় চার মিনিট, সবচেয়ে লম্বাটায় সাত মিনিটের মতো। হট্টগোলের এক মিনিটের গেমগুলোর চেয়ে লম্বা। চাইলে শুধু ঘাটে ভিড়ানোটাও অনুশীলন করা যায়।",
           },
         },
         {
@@ -196,7 +197,7 @@ export const bigGames: readonly BigGame[] = [
           },
         },
         {
-          q: { en: "Do I need sound for the fog route?", bn: "কুয়াশার পথে কি শব্দ লাগবেই?" },
+          q: { en: "Do I need sound for the fog levels?", bn: "কুয়াশার লেভেলে কি শব্দ লাগবেই?" },
           a: {
             en: "No. Every horn is also shown on the screen, so you can play it muted.",
             bn: "না। প্রতিটা ভেঁপু পর্দাতেও দেখা যায়, তাই শব্দ বন্ধ রেখেও খেলা যায়।",
@@ -207,52 +208,53 @@ export const bigGames: readonly BigGame[] = [
     seo: {
       en: {
         title: "Launch Sareng — Bangladeshi River Launch Game",
-        description: "Captain a Bangladeshi passenger launch at night: leave the ghat, read the river through rain and fog, and dock gently. How to play and tips.",
+        description: "Captain a Bangladeshi river launch from Sadarghat to Barishal: leave the ghat, read the river through storm and fog, and dock gently. How to play and tips.",
       },
       bn: {
         title: "লঞ্চের সারেং — লঞ্চ চালানোর গেম",
-        description: "রাতের নদীতে যাত্রীবাহী লঞ্চ চালানোর ফ্রি গেম: ঘাট ছাড়ুন, বৃষ্টি আর কুয়াশায় নদী বুঝে চলুন, আস্তে ভিড়ান। কীভাবে খেলবেন আর টিপস।",
+        description: "সদরঘাট থেকে বরিশাল লঞ্চ চালানোর ফ্রি গেম: ঘাট ছাড়ুন, ঝড় আর কুয়াশায় নদী বুঝে চলুন, আস্তে ভিড়ান। কীভাবে খেলবেন আর টিপস।",
       },
     },
   },
   {
     slug: "dhulomakha-bikel",
-    live: false,
-    url: null,
+    live: true,
+    // One address for both languages: English is a setting inside the game.
+    url: "https://gramer-khela.pages.dev/",
     title: { en: "Dhulomakha Bikel", bn: "ধুলোমাখা বিকেল" },
     // Hottogol already has Latim Fight and Kacher Guti: lead with danguli and the whole village afternoon.
     teaser: {
-      en: "A whole dusty village afternoon: hit the guli in danguli, then marbles and latim in the same yard, until someone's mother calls.",
-      bn: "গ্রামের পুরো একটা বিকেল: ডাংগুলিতে গুলি উড়িয়ে দিন, একই উঠানে মার্বেল আর লাটিমও আছে। বাড়ি থেকে ডাক পড়ার আগ পর্যন্ত।",
+      en: "Cycle around a village and stop wherever a game is on: hit the guli in danguli, then hadudu, kanamachi, ludo and more. Thirteen games before the sun goes down.",
+      bn: "সাইকেলে গ্রাম ঘুরুন, যেখানে খেলা চলছে সেখানেই নেমে পড়ুন: ডাংগুলিতে গুলি উড়িয়ে দিন, তারপর হাডুডু, কানামাছি, লুডু। এক বিকেলে তেরোটা খেলা।",
     },
-    picture: "/big-games/dhulomakha-bikel.webp",
-    pictureAlt: { en: "Children playing marbles, latim and danguli in a village at sunset", bn: "পড়ন্ত বিকেলে গ্রামে মার্বেল, লাটিম আর ডাংগুলি খেলছে বাচ্চারা" },
+    picture: "/big-games/dhulomakha-bikel-village.webp",
+    pictureAlt: { en: "A girl on a bicycle arriving at a village yard where children are playing marbles", bn: "সাইকেলে চড়ে একটা মেয়ে গ্রামের উঠানে পৌঁছেছে, সেখানে বাচ্চারা মার্বেল খেলছে" },
     emoji: "🌾",
     accent: "marigold",
     genre: "Sports",
     about: [
       {
-        en: "Dhulomakha Bikel means “a dusty afternoon”. It is one village scene with three childhood games in it: danguli, marbles and latim (spinning tops).",
-        bn: "একটাই গ্রামের দৃশ্য, তার ভেতরে ছোটবেলার তিন খেলা: ডাংগুলি, মার্বেল আর লাটিম।",
+        en: "Dhulomakha Bikel means “a dusty afternoon”. You ride a bicycle around one village and play what the children there are playing: danguli, hadudu, satchara, kanamachi, bouchi, ekka-dokka, marbles, latim, ludo, six guti, mango picking, slingshot and swimming.",
+        bn: "একটা গ্রাম, একটা সাইকেল, আর ছোটবেলার তেরোটা খেলা: ডাংগুলি, হাডুডু, সাতচাড়া, কানামাছি, বউচি, এক্কাদোক্কা, মার্বেল, লাটিম, লুডু, ছয় গুটি, আম পাড়া, গুলতি আর সাঁতার।",
       },
       {
-        en: "Danguli is the big one: field first and stop the rival's hits, then take the stick and beat their total. Distances are counted the old way: bari, duri, teri and on up to mek.",
-        bn: "সবচেয়ে বড় খেলা ডাংগুলি। আগে ফিল্ডিং করে প্রতিপক্ষের মার আটকান, তারপর ডান্ডা হাতে তাদের মোট ছাড়িয়ে যান। দূরত্ব গোনা হয় পুরোনো নিয়মেই: বাড়ি, দুড়ি, তেড়ি থেকে মেক পর্যন্ত।",
+        en: "In danguli you field first and stop the rival's hits, then take the stick and beat their total. Distances are counted the old way: bari, duri, teri and on up to mek.",
+        bn: "ডাংগুলিতে আগে ফিল্ডিং করে প্রতিপক্ষের মার আটকান, তারপর ডান্ডা হাতে তাদের মোট ছাড়িয়ে যান। দূরত্ব গোনা হয় পুরোনো নিয়মেই: বাড়ি, দুড়ি, তেড়ি থেকে মেক পর্যন্ত।",
       },
     ],
     howTo: {
       steps: [
         {
-          en: "Tap danguli, marbles or latim in the village scene to choose what to play.",
-          bn: "গ্রামের দৃশ্যে ডাংগুলি, মার্বেল বা লাটিমে চাপ দিয়ে খেলা বেছে নিন।",
+          en: "Ride with the arrow keys or by holding your finger where you want to go, or pick a place on the map. Stop where a game is on to join it.",
+          bn: "তীর চিহ্ন দিয়ে বা আঙুল চেপে ধরে সাইকেল চালান, অথবা ম্যাপে একটা জায়গা বেছে নিন। যেখানে খেলা চলছে, সেখানে থেমে নেমে পড়ুন।",
         },
         {
           en: "In danguli, field two hits first, then bat until you have had four hits or two outs. There are two innings each.",
           bn: "ডাংগুলিতে আগে দুইটা মার ফিল্ডিং করুন, তারপর চার মার বা দুই আউট পর্যন্ত ব্যাট করুন। ইনিংস দুইটা করে।",
         },
         {
-          en: "Marbles is the best of three boards. Latim goes to whoever wins four rounds first.",
-          bn: "মার্বেলে তিন পালার মধ্যে যে বেশি জেতে। লাটিমে যে আগে চার দফা জেতে।",
+          en: "Marbles is the best of three boards. Latim goes to whoever wins three rounds first.",
+          bn: "মার্বেলে তিন পালার মধ্যে যে বেশি জেতে। লাটিমে যে আগে তিন দফা জেতে।",
         },
       ],
       tips: [
@@ -261,16 +263,16 @@ export const bigGames: readonly BigGame[] = [
           bn: "ব্যাট করার সময় ফিল্ডারদের ফাঁকে মারুন। ক্যাচ ধরলেই আউট।",
         },
         {
-          en: "On a computer you can play all three games from the keyboard; the rules screen shows the keys.",
-          bn: "কম্পিউটারে তিনটা খেলাই কিবোর্ডে খেলা যায়। কোন কি কী করে, নিয়মের পাতায় দেখানো আছে।",
+          en: "On a computer you can play every game from the keyboard; the rules screen shows the keys.",
+          bn: "কম্পিউটারে সব খেলাই কিবোর্ডে খেলা যায়। কোন কি কী করে, নিয়মের পাতায় দেখানো আছে।",
         },
       ],
       faq: [
         {
           q: { en: "Is it the same as Hottogol's Latim Fight or Kacher Guti?", bn: "এটা কি হট্টগোলের লাটিম যুদ্ধ বা কাচের গুটির মতোই?" },
           a: {
-            en: "No. Those are quick single games on this site. This is a separate, bigger game with its own rules, a village to play in, and danguli, which Hottogol doesn't have.",
-            bn: "না। ওগুলো এই সাইটের ছোট আলাদা গেম। এটা নিজস্ব নিয়মের আলাদা, বড় গেম: একটা গ্রাম আছে, আর আছে ডাংগুলি, যা হট্টগোলে নেই।",
+            en: "No. Those are quick single games on this site. This is a separate, bigger game with its own rules, a village to cycle around, and danguli, hadudu and others that Hottogol doesn't have.",
+            bn: "না। ওগুলো এই সাইটের ছোট আলাদা গেম। এটা নিজস্ব নিয়মের আলাদা, বড় গেম: সাইকেলে ঘোরার একটা গ্রাম আছে, আর আছে ডাংগুলি, হাডুডুর মতো খেলা, যা হট্টগোলে নেই।",
           },
         },
         {
@@ -281,22 +283,22 @@ export const bigGames: readonly BigGame[] = [
           },
         },
         {
-          q: { en: "How long does a village match last?", bn: "একটা ম্যাচ কতক্ষণ চলে?" },
+          q: { en: "How many levels are there?", bn: "ধাপ কয়টা?" },
           a: {
-            en: "Usually one to three minutes, depending on the game and on how long you take to aim.",
-            bn: "সাধারণত এক থেকে তিন মিনিট। কোন খেলা, আর তাক করতে কতক্ষণ নিচ্ছেন, তার ওপর নির্ভর করে।",
+            en: "Ten in each of the thirteen games. The first is easy, and later ones add rivals or new things to watch for.",
+            bn: "তেরোটা খেলার প্রতিটায় দশটা করে। প্রথমটা সহজ, পরের ধাপে প্রতিপক্ষ বাড়ে বা নতুন কিছু যোগ হয়।",
           },
         },
       ],
     },
     seo: {
       en: {
-        title: "Dhulomakha Bikel — Danguli, Marbles & Latim Game",
-        description: "Three Bangladeshi village games in one dusty afternoon: danguli, marbles and latim (spinning tops). How each one works, with tips to win.",
+        title: "Dhulomakha Bikel — 13 Bangladeshi Village Games",
+        description: "Danguli, hadudu, kanamachi, marbles, latim, ludo and more: 13 Bangladeshi village games in one free browser game. How to play, with tips to win.",
       },
       bn: {
-        title: "ধুলোমাখা বিকেল — ডাংগুলি, মার্বেল আর লাটিম খেলা",
-        description: "এক বিকেলে গ্রামের তিন খেলা: ডাংগুলি, মার্বেল আর লাটিম। কোনটা কীভাবে খেলে, জেতার টিপস আর নিয়মের কথা এক পাতায়।",
+        title: "ধুলোমাখা বিকেল — গ্রামের ১৩টা খেলা এক গেমে",
+        description: "ডাংগুলি, হাডুডু, কানামাছি, মার্বেল, লাটিম, লুডুসহ গ্রামের ১৩টা খেলা এক ফ্রি গেমে। কীভাবে খেলবেন, জেতার টিপস আর নিয়মের কথা এক পাতায়।",
       },
     },
   },
